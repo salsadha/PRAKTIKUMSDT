@@ -4,6 +4,7 @@ int main() {
     Graph G;
     CreateGraph(G);
 
+    // 1. Insert Node A sampai H (sesuai Gambar 14-14)
     InsertNode(G, 'A');
     InsertNode(G, 'B');
     InsertNode(G, 'C');
@@ -13,6 +14,7 @@ int main() {
     InsertNode(G, 'G');
     InsertNode(G, 'H');
 
+    // Ambil alamat tiap node
     adrNode A = FindNode(G, 'A');
     adrNode B = FindNode(G, 'B');
     adrNode C = FindNode(G, 'C');
@@ -22,6 +24,7 @@ int main() {
     adrNode Gnode = FindNode(G, 'G');
     adrNode H = FindNode(G, 'H');
 
+    // 2. Hubungkan Node (Undirected Graph sesuai Gambar 14-14)
     ConnectNode(A, B);
     ConnectNode(A, C);
     ConnectNode(B, D);
@@ -33,9 +36,15 @@ int main() {
     ConnectNode(F, H);
     ConnectNode(Gnode, H);
 
-    cout << "=== Hasil Penelusuran BFS (mulai dari A) ===" << endl;
+    // 3. Tampilkan representasi Multi Linked List Graph
+    cout << "=== Representasi Graph ===" << endl;
+    PrintInfoGraph(G);
+    cout << endl;
+
+    // 4. Penelusuran DFS dari node A
+    cout << "=== Hasil Penelusuran DFS (mulai dari A) ===" << endl;
     ResetVisited(G);
-    PrintBFS(G, A);
+    PrintDFS(G, A);
     cout << endl;
 
     return 0;

@@ -2,7 +2,6 @@
 #define GRAPH_H_INCLUDED
 
 #include <iostream>
-#include <queue>
 using namespace std;
 
 typedef char infoGraph;
@@ -33,6 +32,6 @@ adrNode FindNode(Graph G, infoGraph X);
 void ConnectNode(adrNode N1, adrNode N2);
 void PrintInfoGraph(Graph G);
 void ResetVisited(Graph &G);
-void PrintBFS(Graph G, adrNode N);
+void PrintDFS(Graph G, adrNode N);
 
 #endif

@@ -44,39 +44,51 @@ adrNode FindNode(Graph G, infoGraph X) {
     return NULL;
 }
 
+// Helper internal untuk menambahkan edge searah (insert last)
+// agar urutan tetangga rapi sesuai urutan koneksi
+static void addEdgeLast(adrNode asal, adrNode tujuan) {
+    adrEdge E = AllocateEdge(tujuan);
+    if (asal->firstEdge == NULL) {
+        asal->firstEdge = E;
+    } else {
+        adrEdge Q = asal->firstEdge;
+        while (Q->Next != NULL) {
+            Q = Q->Next;
+        }
+        Q->Next = E;
+    }
+}
+
 void ConnectNode(adrNode N1, adrNode N2) {
     if (N1 != NULL && N2 != NULL) {
-        adrEdge E1 = AllocateEdge(N2);
-        if (N1->firstEdge == NULL) {
-            N1->firstEdge = E1;
-        } else {
-            adrEdge Q = N1->firstEdge;
-            while (Q->Next != NULL) {
-                Q = Q->Next;
+        // Graph tidak berarah: hubungkan dua arah (N1 <-> N2)
+        // Cegah duplikasi edge sederhana bila sudah terhubung
+        adrEdge cek = N1->firstEdge;
+        while (cek != NULL) {
+            if (cek->Node == N2) {
+                return;
             }
-            Q->Next = E1;
+            cek = cek->Next;
         }
-
+        addEdgeLast(N1, N2);
         if (N1 != N2) {
-            adrEdge E2 = AllocateEdge(N1);
-            if (N2->firstEdge == NULL) {
-                N2->firstEdge = E2;
-            } else {
-                adrEdge Q = N2->firstEdge;
-                while (Q->Next != NULL) {
-                    Q = Q->Next;
-                }
-                Q->Next = E2;
-            }
+            addEdgeLast(N2, N1);
         }
     }
 }
 
 void PrintInfoGraph(Graph G) {
     adrNode P = G.first;
+    if (P == NULL) {
+        cout << "Graph kosong." << endl;
+        return;
+    }
     while (P != NULL) {
         cout << P->info << " -> ";
         adrEdge E = P->firstEdge;
+        if (E == NULL) {
+            cout << "(tidak ada edge)";
+        }
         while (E != NULL) {
             cout << E->Node->info;
             if (E->Next != NULL) {
@@ -97,26 +109,18 @@ void ResetVisited(Graph &G) {
     }
 }
 
-void PrintBFS(Graph G, adrNode N) {
-    if (N == NULL) {
+void PrintDFS(Graph G, adrNode N) {
+    if (N == NULL || N->visited == 1) {
         return;
     }
-    queue<adrNode> Q;
     N->visited = 1;
-    Q.push(N);
+    cout << N->info << " ";
 
-    while (!Q.empty()) {
-        adrNode curr = Q.front();
-        Q.pop();
-        cout << curr->info << " ";
-
-        adrEdge E = curr->firstEdge;
-        while (E != NULL) {
-            if (E->Node->visited == 0) {
-                E->Node->visited = 1;
-                Q.push(E->Node);
-            }
-            E = E->Next;
+    adrEdge E = N->firstEdge;
+    while (E != NULL) {
+        if (E->Node->visited == 0) {
+            PrintDFS(G, E->Node);
         }
+        E = E->Next;
     }
 }
